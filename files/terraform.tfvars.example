@@ -1,0 +1,41 @@
+# ============================================================
+# terraform.tfvars.example
+#
+# Copy this file to terraform.tfvars and fill in your values.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# IMPORTANT: Never commit terraform.tfvars to version control
+# if it contains sensitive values (API keys, passwords, etc.).
+# It is listed in .gitignore by default.
+# ============================================================
+
+# --- General ---
+aws_region   = "ap-south-1"
+project_name = "3tier-app"
+environment  = "dev"       # dev | staging | prod
+owner        = "your-name"
+
+# --- Networking ---
+vpc_cidr             = "10.0.0.0/16"
+public_subnet_cidr   = "10.0.1.0/24"
+public_subnet_az     = "ap-south-1a"
+public_subnet_cidr_2 = "10.0.3.0/24"
+public_subnet_az_2   = "ap-south-1b"
+private_subnet_cidr  = "10.0.2.0/24"
+private_subnet_az    = "ap-south-1b"
+
+# --- EC2 ---
+# Amazon Linux 2023 AMI for ap-south-1 (Mumbai)
+# Find the latest AMI ID at: https://aws.amazon.com/amazon-linux-2/
+ami_id        = "ami-0f58b397bc5c1f2e8"
+instance_type = "t2.micro"
+
+# Leave empty ("") to launch without a key pair (no SSH)
+# Set to the name of an existing EC2 Key Pair to enable SSH
+key_pair_name = ""
+
+# --- ALB ---
+alb_name          = "3tier-app-alb"
+target_group_port = 80
+health_check_path = "/"
